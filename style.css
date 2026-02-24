@@ -1,0 +1,568 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #0a1f2e 0%, #1c3b4f 100%);
+    color: #fff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ==================== ПРЕМИУМ ФОН ==================== */
+.ocean-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.03);
+    animation: wave 8s infinite linear;
+}
+
+.wave1 {
+    background: rgba(255, 215, 0, 0.02);
+    animation: wave 10s infinite;
+}
+
+.wave2 {
+    background: rgba(255, 255, 255, 0.02);
+    animation: wave 15s infinite reverse;
+}
+
+.wave3 {
+    background: rgba(0, 191, 255, 0.02);
+    animation: wave 12s infinite;
+}
+
+@keyframes wave {
+    0% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-25%) translateY(-10px); }
+    100% { transform: translateX(0) translateY(0); }
+}
+
+/* ==================== ПРЕМИУМ ШАПКА ==================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(10, 31, 46, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #0a1f2e;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+}
+
+.logo-sub {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.cart-icon {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #ffd700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cart-icon:hover {
+    background: rgba(255, 215, 0, 0.2);
+    transform: scale(1.1);
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ffd700;
+    color: #0a1f2e;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 20px;
+    text-align: center;
+    animation: pulse 2s infinite;
+}
+
+.cart-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,215,0,0.4) 0%, transparent 70%);
+    animation: glow 2s infinite;
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ==================== ПРЕМИУМ МЕНЮ ==================== */
+.menu-container {
+    padding: 20px;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(10,31,46,0.8) 100%);
+    border-radius: 30px;
+    padding: 30px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.gold-text {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.hero-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 100%;
+    pointer-events: none;
+}
+
+.pearl {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #fff, #ffd700);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: pearlFloat 6s infinite;
+}
+
+.pearl:nth-child(1) { top: 20%; right: 20%; animation-delay: 0s; }
+.pearl:nth-child(2) { top: 50%; right: 40%; animation-delay: 2s; }
+.pearl:nth-child(3) { top: 80%; right: 30%; animation-delay: 4s; }
+
+@keyframes pearlFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ==================== ПРЕМИУМ КАРТОЧКИ ==================== */
+.categories-showcase {
+    margin-bottom: 30px;
+}
+
+.showcase-card {
+    position: relative;
+    height: 150px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.catalog-card {
+    background: linear-gradient(135deg, #1c3b4f, #0a1f2e);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    color: rgba(255, 215, 0, 0.1);
+    transform: rotate(-15deg) scale(1.5);
+    transition: all 0.5s;
+}
+
+.showcase-card:hover .card-bg {
+    transform: rotate(-15deg) scale(1.8);
+}
+
+.card-content {
+    position: relative;
+    z-index: 1;
+    padding: 30px;
+}
+
+.card-subtitle {
+    font-size: 12px;
+    color: #ffd700;
+    letter-spacing: 2px;
+}
+
+.card-content h3 {
+    font-size: 28px;
+    font-family: 'Playfair Display', serif;
+    margin: 5px 0;
+}
+
+.card-shine {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: rotate(45deg);
+    animation: shine 6s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    20%, 100% { transform: translateX(100%) rotate(45deg); }
+}
+
+/* ==================== СЕТКА МЕНЮ ==================== */
+.menu-grid {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.menu-item:hover {
+    transform: translateX(10px);
+    background: rgba(255, 215, 0, 0.1);
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.item-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #0a1f2e;
+    margin-right: 15px;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-info h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.item-info p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.item-arrow {
+    color: #ffd700;
+    font-size: 14px;
+    opacity: 0.5;
+    transition: all 0.3s;
+}
+
+.menu-item:hover .item-arrow {
+    opacity: 1;
+    transform: translateX(5px);
+}
+
+/* ==================== АДМИН КНОПКА ==================== */
+.admin-premium {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    border: none;
+    border-radius: 12px;
+    color: #0a1f2e;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 20px 0;
+}
+
+.admin-premium:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+}
+
+/* ==================== ПРЕИМУЩЕСТВА ==================== */
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+}
+
+.feature i {
+    font-size: 24px;
+    color: #ffd700;
+}
+
+/* ==================== ПРЕМИУМ СТРАНИЦЫ ==================== */
+.page {
+    padding: 20px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a1f2e 0%, #1c3b4f 100%);
+}
+
+.premium-page {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.back-btn-premium {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 30px;
+    color: #ffd700;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.back-btn-premium:hover {
+    background: rgba(255, 215, 0, 0.1);
+    transform: translateX(-5px);
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.title-icon {
+    font-size: 32px;
+}
+
+/* ==================== ПРЕМИУМ ФОРМЫ ==================== */
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffd700;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==================== ПРЕМИУМ КНОПКИ ==================== */
+.btn-premium {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 10px 0;
+}
+
+.btn-premium.green {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+}
+
+.btn-premium.red {
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    color: white;
+}
+
+.btn-premium:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+/* ==================== ПРЕМИУМ ЗВЕЗДЫ ==================== */
+.stars-premium {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.stars-premium span {
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.stars-premium span:hover,
+.stars-premium span.selected {
+    color: #ffd700;
+    transform: scale(1.2);
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+/* ==================== АДАПТАЦИЯ ==================== */
+@media (max-width: 480px) {
+    .hero-content h2 {
+        font-size: 24px;
+    }
+    
+    .logo-text h1 {
+        font-size: 20px;
+    }
+    
+    .logo-sub {
+        font-size: 8px;
+    }
+    
+    .card-content h3 {
+        font-size: 22px;
+    }
+}
